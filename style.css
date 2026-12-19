@@ -1,0 +1,206 @@
+:root {
+  --bg-core: #070204;
+  --bg-glow: #20050e;
+  --text-main: #fff2f5;
+  --text-muted: rgba(255, 206, 216, 0.64);
+  --pill-bg: rgba(22, 6, 12, 0.68);
+  --pill-border: rgba(255, 130, 155, 0.24);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-core);
+  color: var(--text-main);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stage {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  background: radial-gradient(
+    ellipse 68% 58% at 38% 49%,
+    var(--bg-glow) 0%,
+    #100308 46%,
+    var(--bg-core) 100%
+  );
+  overflow: hidden;
+}
+
+#roseCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+/* Floating spotlight pill */
+.spotlight {
+  position: absolute;
+  top: max(20px, env(safe-area-inset-top, 20px));
+  left: 50%;
+  transform: translate(-50%, -10px);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  max-width: calc(100vw - 32px);
+  border-radius: 999px;
+  background: var(--pill-bg);
+  border: 1px solid var(--pill-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 28px rgba(220, 24, 68, 0.14);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 10;
+}
+
+.spotlight.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.spotlight-phrase {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.05rem, 2.5vw, 1.28rem);
+  font-weight: 600;
+  color: #fff5f7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spotlight-lang {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ff8aa3;
+  padding-left: 10px;
+  border-left: 1px solid rgba(255, 143, 163, 0.28);
+  white-space: nowrap;
+}
+
+/* Bottom poetic caption */
+.caption {
+  position: absolute;
+  bottom: max(26px, env(safe-area-inset-bottom, 26px));
+  left: 50%;
+  transform: translate(-50%, 14px);
+  text-align: center;
+  width: min(92vw, 620px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.15s ease, transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 10;
+}
+
+.caption.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.caption-main {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.3rem, 3.6vw, 2rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: var(--text-main);
+  text-shadow: 0 2px 26px rgba(235, 36, 78, 0.32);
+}
+
+.caption-main em {
+  font-style: italic;
+  color: #ff809b;
+  white-space: nowrap;
+}
+
+.caption-hint {
+  margin-top: 7px;
+  font-size: clamp(0.66rem, 1.8vw, 0.76rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Replay button */
+.replay-btn {
+  position: absolute;
+  right: max(20px, env(safe-area-inset-right, 20px));
+  bottom: max(26px, env(safe-area-inset-bottom, 26px));
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 143, 163, 0.24);
+  background: rgba(22, 6, 12, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: rgba(255, 224, 232, 0.86);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease, background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  z-index: 15;
+}
+
+.replay-btn.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.replay-btn:hover {
+  background: rgba(68, 12, 30, 0.78);
+  border-color: rgba(255, 143, 163, 0.48);
+  transform: translateY(-1px);
+}
+
+.replay-btn:active {
+  transform: scale(0.96);
+}
+
+@media (max-width: 640px) {
+  .replay-btn {
+    top: max(16px, env(safe-area-inset-top, 16px));
+    bottom: auto;
+    right: max(14px, env(safe-area-inset-right, 14px));
+    padding: 8px 11px;
+  }
+
+  .replay-btn span {
+    display: none;
+  }
+
+  .spotlight {
+    top: max(60px, calc(env(safe-area-inset-top, 16px) + 46px));
+    padding: 7px 14px;
+  }
+
+  .caption {
+    bottom: max(30px, env(safe-area-inset-bottom, 30px));
+  }
+}

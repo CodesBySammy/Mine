@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090205" />
+  <title>For You 🌹</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <main class="stage">
+    <canvas id="roseCanvas" aria-label="Rose formed by 'I like you, baby' repeated in 34 languages"></canvas>
+
+    <!-- Floating language spotlight pill -->
+    <div id="spotlight" class="spotlight" aria-live="polite">
+      <span id="spotlightPhrase" class="spotlight-phrase"></span>
+      <span id="spotlightLang" class="spotlight-lang"></span>
+    </div>
+
+    <!-- Bottom poetic caption -->
+    <footer id="caption" class="caption">
+      <p class="caption-main">In every language I could find&hellip; <em>I like you, baby.</em></p>
+    </footer>
+
+    <!-- Subtle replay control -->
+    <button id="replayBtn" class="replay-btn" type="button" aria-label="Replay animation" title="Replay animation">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
+      <span>Replay</span>
+    </button>
+  </main>
+
+  <script src="rose-data.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
